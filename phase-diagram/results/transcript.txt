@@ -1,0 +1,114 @@
+==============================================================================
+VALIDITY PHASE-DIAGRAM  (guard-order e-value, experiment #1)
+==============================================================================
+  python   : 3.12.3   numpy: 1.26.4
+  platform : Linux-6.8.12-1029-tegra-aarch64-with-glibc2.39   cpu count: 14
+  loadavg  : (18.77490234375, 19.212890625, 13.10400390625)  (shared Jetson Thor; label contention)
+  seed     : 20261229
+  codec    : nvfp4_transport.py sha256=92ef981ff8f8da431da817f14e29aaba9aaa506a51abb4a6015b64c234691720
+  core     : validity_phase.py sha256=244da773dabbafd1a0725a211153a45bde5cf0343bbf9a6b40ee773e134d9a79
+==============================================================================
+PART 1  Exact worst-case phase table:  sup_{E[E]<=1} E[H]  over (eps, c)
+==============================================================================
+  eps=0.02  c*=eps=0.02  sup(valid)=1.000000  sup(c=1.5eps)=1+0.0100
+  eps=0.05  c*=eps=0.05  sup(valid)=1.000000  sup(c=1.5eps)=1+0.0250
+  eps=0.1   c*=eps=0.1   sup(valid)=1.000000  sup(c=1.5eps)=1+0.0500
+  eps=0.15  c*=eps=0.15  sup(valid)=1.000000  sup(c=1.5eps)=1+0.0750
+  eps=0.2   c*=eps=0.2   sup(valid)=1.000000  sup(c=1.5eps)=1+0.1000
+  eps=0.25  c*=eps=0.25  sup(valid)=1.000000  sup(c=1.5eps)=1+0.1250
+  eps=0.3   c*=eps=0.3   sup(valid)=1.000000  sup(c=1.5eps)=1+0.1500
+  eps=0.4   c*=eps=0.4   sup(valid)=1.000000  sup(c=1.5eps)=1+0.2000
+  eps=0.5   c*=eps=0.5   sup(valid)=1.000000  sup(c=1.5eps)=1+0.2500
+  rows=135  max |sup_grid - analytic|: unq=5.30e-08 quant=2.61e-03
+  -> /home/caseydigennaro/fleet-handoff/data/validity-phase/results/phase_table.csv
+
+==============================================================================
+PART 2  Exact null-specific boundaries for two-point nulls {0,x}, P(E=x)=1/x
+        c_unq = eps (tight);  c_quant = eps + L(x)/(x-1),  L = floor loss
+==============================================================================
+  --- eps=0.05
+    x=1.5   guard=1.4750 Q=1.4062 loss=0.0687  c_u=0.05000 c_q=0.18750 shift=+0.13750 (275.0% of eps)
+    x=1.75  guard=1.7125 Q=1.6875 loss=0.0250  c_u=0.05000 c_q=0.08333 shift=+0.03333 ( 66.7% of eps)
+    x=2.0   guard=1.9500 Q=1.8750 loss=0.0750  c_u=0.05000 c_q=0.12500 shift=+0.07500 (150.0% of eps)
+    x=2.75  guard=2.6625 Q=2.6250 loss=0.0375  c_u=0.05000 c_q=0.07143 shift=+0.02143 ( 42.9% of eps)
+    x=3.0   guard=2.9000 Q=2.8125 loss=0.0875  c_u=0.05000 c_q=0.09375 shift=+0.04375 ( 87.5% of eps)
+    x=3.75  guard=3.6125 Q=3.3750 loss=0.2375  c_u=0.05000 c_q=0.13636 shift=+0.08636 (172.7% of eps)
+    x=4.0   guard=3.8500 Q=3.7500 loss=0.1000  c_u=0.05000 c_q=0.08333 shift=+0.03333 ( 66.7% of eps)
+    x=6.0   guard=5.7500 Q=5.6250 loss=0.1250  c_u=0.05000 c_q=0.07500 shift=+0.02500 ( 50.0% of eps)
+  --- eps=0.25
+    x=1.5   guard=1.3750 Q=1.3125 loss=0.0625  c_u=0.25000 c_q=0.37500 shift=+0.12500 ( 50.0% of eps)
+    x=1.75  guard=1.5625 Q=1.5000 loss=0.0625  c_u=0.25000 c_q=0.33333 shift=+0.08333 ( 33.3% of eps)
+    x=2.0   guard=1.7500 Q=1.6875 loss=0.0625  c_u=0.25000 c_q=0.31250 shift=+0.06250 ( 25.0% of eps)
+    x=2.75  guard=2.3125 Q=2.2500 loss=0.0625  c_u=0.25000 c_q=0.28571 shift=+0.03571 ( 14.3% of eps)
+    x=3.0   guard=2.5000 Q=2.4375 loss=0.0625  c_u=0.25000 c_q=0.28125 shift=+0.03125 ( 12.5% of eps)
+    x=3.75  guard=3.0625 Q=3.0000 loss=0.0625  c_u=0.25000 c_q=0.27273 shift=+0.02273 (  9.1% of eps)
+    x=4.0   guard=3.2500 Q=3.0000 loss=0.2500  c_u=0.25000 c_q=0.33333 shift=+0.08333 ( 33.3% of eps)
+    x=6.0   guard=4.7500 Q=4.5000 loss=0.2500  c_u=0.25000 c_q=0.30000 shift=+0.05000 ( 20.0% of eps)
+  --- eps=0.5
+    x=1.5   guard=1.2500 Q=1.2188 loss=0.0312  c_u=0.50000 c_q=0.56250 shift=+0.06250 ( 12.5% of eps)
+    x=1.75  guard=1.3750 Q=1.3125 loss=0.0625  c_u=0.50000 c_q=0.58333 shift=+0.08333 ( 16.7% of eps)
+    x=2.0   guard=1.5000 Q=1.5000 loss=0.0000  c_u=0.50000 c_q=0.50000 shift=+0.00000 (  0.0% of eps)
+    x=2.75  guard=1.8750 Q=1.8750 loss=0.0000  c_u=0.50000 c_q=0.50000 shift=+0.00000 (  0.0% of eps)
+    x=3.0   guard=2.0000 Q=1.8750 loss=0.1250  c_u=0.50000 c_q=0.56250 shift=+0.06250 ( 12.5% of eps)
+    x=3.75  guard=2.3750 Q=2.2500 loss=0.1250  c_u=0.50000 c_q=0.54545 shift=+0.04545 (  9.1% of eps)
+    x=4.0   guard=2.5000 Q=2.4375 loss=0.0625  c_u=0.50000 c_q=0.52083 shift=+0.02083 (  4.2% of eps)
+    x=6.0   guard=3.5000 Q=3.3750 loss=0.1250  c_u=0.50000 c_q=0.52500 shift=+0.02500 (  5.0% of eps)
+  -> /home/caseydigennaro/fleet-handoff/data/validity-phase/results/null_boundaries.csv
+
+==============================================================================
+PART 3  Sampled nulls on the scale axis  1e3 .. 1e6
+        verdict at each c: invalid if 95% CI lower > 1; valid if CI upper <= 1
+==============================================================================
+  eps=0.05 null=two_point_0_2    n=1000000  mean_u(c=eps)=0.99993  mean_q(c=eps)=0.96243
+  eps=0.05 null=two_point_0_1.75 n=1000000  mean_u(c=eps)=0.99954  mean_q(c=eps)=0.98526
+  eps=0.05 null=two_point_0_3    n=1000000  mean_u(c=eps)=0.99996  mean_q(c=eps)=0.97080
+  eps=0.05 null=exp1             n=1000000  mean_u(c=eps)=0.99988  mean_q(c=eps)=0.83380
+  eps=0.05 null=uniform_0_2      n=1000000  mean_u(c=eps)=0.99979  mean_q(c=eps)=0.83783
+  eps=0.25 null=two_point_0_2    n=1000000  mean_u(c=eps)=1.00011  mean_q(c=eps)=0.96886
+  eps=0.25 null=two_point_0_1.75 n=1000000  mean_u(c=eps)=0.99981  mean_q(c=eps)=0.96411
+  eps=0.25 null=two_point_0_3    n=1000000  mean_u(c=eps)=1.00014  mean_q(c=eps)=0.97930
+  eps=0.25 null=exp1             n=1000000  mean_u(c=eps)=0.99997  mean_q(c=eps)=0.85060
+  eps=0.25 null=uniform_0_2      n=1000000  mean_u(c=eps)=0.99999  mean_q(c=eps)=0.84126
+  eps=0.5 null=two_point_0_2    n=1000000  mean_u(c=eps)=0.99999  mean_q(c=eps)=0.99999
+  eps=0.5 null=two_point_0_1.75 n=1000000  mean_u(c=eps)=0.99992  mean_q(c=eps)=0.96421
+  eps=0.5 null=two_point_0_3    n=1000000  mean_u(c=eps)=0.99996  mean_q(c=eps)=0.95829
+  eps=0.5 null=exp1             n=1000000  mean_u(c=eps)=0.99995  mean_q(c=eps)=0.86365
+  eps=0.5 null=uniform_0_2      n=1000000  mean_u(c=eps)=1.00006  mean_q(c=eps)=0.84356
+  sampled rows=8040  -> /home/caseydigennaro/fleet-handoff/data/validity-phase/results/sampled.csv
+  boundary rows=120  -> /home/caseydigennaro/fleet-handoff/data/validity-phase/results/boundary_estimates.csv
+
+==============================================================================
+PART 4  Sampled boundary vs sample size:  c_hat(n) = c_inf + K/sqrt(n)
+==============================================================================
+  eps=0.05|null=two_point_0_2|pipe=unquantised c_inf=0.05016  K=-0.19588  r2=0.9452
+  eps=0.05|null=two_point_0_2|pipe=quantised   c_inf=0.12507  K=-0.08219  r2=0.9068
+  eps=0.05|null=two_point_0_1.75|pipe=unquantised c_inf=0.05049  K=-0.05481  r2=0.7069
+  eps=0.05|null=two_point_0_1.75|pipe=quantised c_inf=0.08364  K=+0.03436  r2=0.4486
+  eps=0.05|null=two_point_0_3|pipe=unquantised c_inf=0.04957  K=-0.14430  r2=0.9140
+  eps=0.05|null=two_point_0_3|pipe=quantised   c_inf=0.09326  K=-0.00337  r2=0.0121
+  eps=0.05|null=exp1|pipe=unquantised          c_inf=0.20953  K=-1.61528  r2=0.9871
+  eps=0.05|null=exp1|pipe=quantised            c_inf=0.57422  K=+0.07389  r2=0.8752
+  eps=0.05|null=uniform_0_2|pipe=unquantised   c_inf=0.28213  K=-2.13339  r2=0.9780
+  eps=0.05|null=uniform_0_2|pipe=quantised     c_inf=0.76640  K=-0.14718  r2=0.9223
+  eps=0.25|null=two_point_0_2|pipe=unquantised c_inf=0.25058  K=-0.55255  r2=0.9939
+  eps=0.25|null=two_point_0_2|pipe=quantised   c_inf=0.31198  K=+0.04205  r2=0.8007
+  eps=0.25|null=two_point_0_1.75|pipe=unquantised c_inf=0.25209  K=-0.59832  r2=0.9791
+  eps=0.25|null=two_point_0_1.75|pipe=quantised c_inf=0.33370  K=-0.04914  r2=0.9439
+  eps=0.25|null=two_point_0_3|pipe=unquantised c_inf=0.25107  K=-0.82770  r2=0.9952
+  eps=0.25|null=two_point_0_3|pipe=quantised   c_inf=0.28104  K=+0.03458  r2=0.6194
+  eps=0.25|null=exp1|pipe=unquantised          c_inf=0.39936  K=-1.96303  r2=0.9680
+  eps=0.25|null=exp1|pipe=quantised            c_inf=0.69322  K=-0.01421  r2=0.5564
+  eps=0.25|null=uniform_0_2|pipe=unquantised   c_inf=0.46414  K=-1.71912  r2=0.9769
+  eps=0.25|null=uniform_0_2|pipe=quantised     c_inf=0.85737  K=+0.06310  r2=0.9555
+  eps=0.5|null=two_point_0_2|pipe=unquantised  c_inf=0.50397  K=-1.14046  r2=0.9647
+  eps=0.5|null=two_point_0_2|pipe=quantised    c_inf=0.50397  K=-1.14036  r2=0.9647
+  eps=0.5|null=two_point_0_1.75|pipe=unquantised c_inf=0.50342  K=-0.85954  r2=0.9475
+  eps=0.5|null=two_point_0_1.75|pipe=quantised c_inf=0.58342  K=+0.00631  r2=0.5291
+  eps=0.5|null=two_point_0_3|pipe=unquantised  c_inf=0.50352  K=-1.69498  r2=0.9963
+  eps=0.5|null=two_point_0_3|pipe=quantised    c_inf=0.56264  K=-0.06594  r2=0.9997
+  eps=0.5|null=exp1|pipe=unquantised           c_inf=0.62809  K=-1.97910  r2=0.9929
+  eps=0.5|null=exp1|pipe=quantised             c_inf=0.83168  K=-0.05304  r2=0.8690
+  eps=0.5|null=uniform_0_2|pipe=unquantised    c_inf=0.67126  K=-1.36763  r2=0.9457
+  eps=0.5|null=uniform_0_2|pipe=quantised      c_inf=0.94804  K=-0.00997  r2=0.9655
+
+done in 110.57 s  loadavg=[11.51220703125, 16.52880859375, 12.8232421875]
