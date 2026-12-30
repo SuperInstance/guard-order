@@ -48,7 +48,13 @@ cd verifier && python3 -m pytest -q test_guard_order.py
 
 The novelty scan rates the lemma INCREMENTAL; this claims no novelty. The value is that the validity
 lemma is now **correct, sharp, machine-checked, and owned** — usable as the validity lemma of a
-systems paper on anytime-valid inference under quantization. The expectation corollary and the §4
-counterexamples as Lean `example`s are the next steps.
+systems paper on anytime-valid inference under quantization.
+
+**Complete (all machine-checked, axioms only `[propext, Classical.choice, Quot.sound]`):**
+- `lean/GuardOrder.lean` — the pointwise contract.
+- `lean/GuardOrderExpectation.lean` — the expectation step `E[H] ≤ 1` (H is an e-value).
+- `lean/GuardOrderCounterexamples.lean` — the negative side: the bare clamp is an upward step at 0,
+  a non-negative downward quantiser fixes 0, a clamp above `ε` breaks the affine bound, and the
+  boundary-null arithmetic `(ε+2)/2 = 1 + ε/2 > 1`.
 
 MIT.
